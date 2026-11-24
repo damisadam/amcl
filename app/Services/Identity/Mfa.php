@@ -6,7 +6,9 @@ use App\Exceptions\DomainException;
 use App\Models\User;
 use App\Services\Audit\Auditor;
 use App\Services\Tenancy\TenantSettings;
+use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
@@ -75,11 +77,24 @@ class Mfa
         }
     }
 
+    /**
+     * Decrypted TOTP secret, or null when none is stored or it cannot be decrypted (e.g. APP_KEY was
+     * rotated after enrolment). An unreadable secret never grants access: an unconfirmed enrolment is
+     * simply restarted, and an enrolled user fails the challenge until an admin resets MFA.
+     */
     public static function secret(User $user): ?string
     {
         $raw = $user->getRawOriginal('mfa_secret');
+        if (! $raw) {
+            return null;
+        }
+        try {
+            return Crypt::decryptString($raw);
+        } catch (DecryptException) {
+            Log::warning('MFA secret could not be decrypted (APP_KEY changed?)', ['user_id' => $user->id]);
 
-        return $raw ? Crypt::decryptString($raw) : null;
+            return null;
+        }
     }
 
     /** Start enrolment: store an unconfirmed secret and return it. */
@@ -114,7 +129,7 @@ class Mfa
     public static function verify(User $user, string $code): void
     {
         $code = trim($code);
-        $secret = self::secret($user) ?? throw new DomainException('MFA is not set up for this account.');
+        $secret = self::secret($user) ?? throw new DomainException('Your authenticator set-up could not be read. Ask an administrator to reset MFA for your account.');
         $step = Totp::verify($secret, $code);
         if ($step !== null) {
             if ($user->mfa_last_timestep !== null && $step <= (int) $user->mfa_last_timestep) {

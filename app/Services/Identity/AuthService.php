@@ -22,6 +22,20 @@ class AuthService
 {
     public function attempt(?Tenant $tenant, string $login, string $password, array $types, bool $remember = false): User
     {
+        $user = $this->verifyCredentials($tenant, $login, $password, $types);
+        Auth::login($user, $remember);
+        request()->session()->regenerate();
+        Auditor::record('auth.login', $user, [], ['type' => $user->type->value], tenantId: $tenant?->id);
+
+        return $user;
+    }
+
+    /**
+     * Credential check with lockout, status checks and failure auditing, without starting a session.
+     * Used by the web login above and by the stateless customer mobile API.
+     */
+    public function verifyCredentials(?Tenant $tenant, string $login, string $password, array $types): User
+    {
         if ($tenant && $tenant->status !== TenantStatus::Active) {
             throw new DomainException('This institution is currently unavailable.');
         }
@@ -63,9 +77,6 @@ class AuthService
             $user->must_change_password = true;
         }
         $user->save();
-        Auth::login($user, $remember);
-        request()->session()->regenerate();
-        Auditor::record('auth.login', $user, [], ['type' => $user->type->value], tenantId: $tenant?->id);
 
         return $user;
     }

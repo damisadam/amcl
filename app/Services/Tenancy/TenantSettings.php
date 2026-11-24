@@ -58,6 +58,15 @@ class TenantSettings
             'acknowledge_hours' => 24,
             'resolution_days' => 10,
         ],
+        'mobile' => [                                 // customer mobile API (docs/modules/customer-api.md)
+            'access_token_minutes' => 15,
+            'refresh_token_days' => 30,
+            'min_app_version' => '1.0.0',             // older apps get HTTP 426 (forced upgrade)
+            'latest_app_version' => '1.0.0',
+            'maintenance' => false,
+            'maintenance_message' => null,
+            'biometric_login_enabled' => true,
+        ],
     ];
 
     public static function get(string $group, string $key, mixed $default = null, ?int $tenantId = null): mixed

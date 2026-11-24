@@ -11,3 +11,4 @@ Detailed per-module notes: `docs/modules/*.md`.
 | Ops – wallet & payments, complaints, administration (users, roles, organisation, configuration, workflows, integrations, content, audit) | `/ops` | [ops-wallet-admin.md](modules/ops-wallet-admin.md) |
 | Ops – finance (FMS) and reports | `/ops/finance`, `/ops/reports` | [finance-reports.md](modules/finance-reports.md) |
 | Platform super-admin; vendor portal | `/platform`, `/vendor` | [platform-vendor.md](modules/platform-vendor.md) |
+| Customer mobile API (React Native app): auth/tokens/devices, onboarding, products, applications, KFS & e-sign, financing & repayments, wallet, transactions, documents, notifications, support, profile | `/api/v1` | [customer-api.md](modules/customer-api.md) |

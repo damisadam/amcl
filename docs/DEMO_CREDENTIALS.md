@@ -7,7 +7,7 @@
 
 Platform users and privileged staff (Tenant Admin, approvers, finance posters, KYC/AML reviewers) must enter an authenticator code after the password. All demo staff share the setup key `JBSWY3DPEHPK3PXPAMCLDEMO` (add it to any authenticator app as a time-based key). In demo mode the challenge page also shows the current code in the yellow SIMULATED box. Real users enrol their own key on first sign-in.
 
-## Platform administration — http://localhost:8000/platform/login
+## Platform administration — https://financing.sadamhussain.com/platform/login
 
 | Role | Email | Purpose |
 |---|---|---|
@@ -17,7 +17,7 @@ Platform users and privileged staff (Tenant Admin, approvers, finance posters, K
 
 ## AMCL (`amcl`)
 
-Customer portal: http://localhost:8000/t/amcl · Staff/vendor login: http://localhost:8000/login?org=amcl
+Customer portal: https://financing.sadamhussain.com/t/amcl · Staff/vendor login: https://financing.sadamhussain.com/login?org=amcl
 
 | Role(s) | Email | Name | Branch |
 |---|---|---|---|
@@ -91,7 +91,7 @@ Customer portal: http://localhost:8000/t/amcl · Staff/vendor login: http://loca
 
 ## Amanah Microfinance Demo (`amanah`)
 
-Customer portal: http://localhost:8000/t/amanah · Staff/vendor login: http://localhost:8000/login?org=amanah
+Customer portal: https://financing.sadamhussain.com/t/amanah · Staff/vendor login: https://financing.sadamhussain.com/login?org=amanah
 
 | Role(s) | Email | Name | Branch |
 |---|---|---|---|
@@ -161,7 +161,7 @@ Customer portal: http://localhost:8000/t/amanah · Staff/vendor login: http://lo
 
 ## Roshan Finance Demo (`roshan`)
 
-Customer portal: http://localhost:8000/t/roshan · Staff/vendor login: http://localhost:8000/login?org=roshan
+Customer portal: https://financing.sadamhussain.com/t/roshan · Staff/vendor login: https://financing.sadamhussain.com/login?org=roshan
 
 | Role(s) | Email | Name | Branch |
 |---|---|---|---|
@@ -227,7 +227,7 @@ Customer portal: http://localhost:8000/t/roshan · Staff/vendor login: http://lo
 
 ## Naya Karobar Finance Demo (`karobar`)
 
-Customer portal: http://localhost:8000/t/karobar · Staff/vendor login: http://localhost:8000/login?org=karobar
+Customer portal: https://financing.sadamhussain.com/t/karobar · Staff/vendor login: https://financing.sadamhussain.com/login?org=karobar
 
 | Role(s) | Email | Name | Branch |
 |---|---|---|---|
@@ -297,7 +297,7 @@ Customer portal: http://localhost:8000/t/karobar · Staff/vendor login: http://l
 
 ## Barakah Financial Services Demo (`barakah`)
 
-Customer portal: http://localhost:8000/t/barakah · Staff/vendor login: http://localhost:8000/login?org=barakah
+Customer portal: https://financing.sadamhussain.com/t/barakah · Staff/vendor login: https://financing.sadamhussain.com/login?org=barakah
 
 | Role(s) | Email | Name | Branch |
 |---|---|---|---|

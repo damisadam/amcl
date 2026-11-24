@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased — UI redesign (in progress, tracked in `docs/ui-redesign-inventory.md`)
+* Fixed 500 "The MAC is invalid" on `/account/mfa` after an `APP_KEY` change: `Mfa::secret()` now treats an undecryptable secret as missing (logged; unconfirmed enrolment restarts, enrolled users fail closed until an admin MFA reset). Encrypted demo data must be re-seeded/re-keyed after changing `APP_KEY`.
 * Customer portal rebuilt to the full-width references (11 screens), incl. transaction CSV export and notification filters.
 * Second pass on the reference screens; KPI icons app-wide, segmented tabs, branded sign-in screens, product art in the customer catalogue; fixed double-escaped `&#039;`/`&amp;` in form hints (317 component attributes).
 * Batch 0 (foundations) and Batch 1 (the 8 reference screens in `docs/ui-references/`) done: green Islamic-fintech shell for all five portals, KPI cards with icons, numbered pagination, product illustrations, landing/tenant landing/customer home/support/ops dashboard/customers/posting rules/platform overview redesigned. Fixed horizontal page overflow on 21 screens. New screenshot harness `scripts/ui_screens.mjs`.
@@ -45,3 +46,14 @@ All findings of the "AMCL Platform – QA & Product Review" were addressed:
   all portals and roles with **0 errors**; multi-process wallet race (6 processes) → exactly one debit; all five demo
   tenants reconcile (TB & balance sheet balanced; wallet balances = wallet liability = safeguarded account; loan
   principal = financing receivable); live Redis/Horizon delayed callback and Reverb broadcast verified.
+
+## 2026-11-23 – Customer mobile API
+* New stateless customer REST API `/api/v1` (105 routes) for the React Native app in `/var/www/html/amcl-mobile`
+  (docs/modules/customer-api.md): device-bound opaque tokens with refresh rotation and reuse detection, new-device OTP,
+  biometric sign-in, wallet PIN reset, JSON errors, maintenance/forced-upgrade gates, tenant settings group `mobile`.
+  Additive only – web portal behaviour unchanged (`AuthService::verifyCredentials()` extracted from `attempt()`).
+* Migration `2026_11_23_000001_create_api_sessions_table` (adds `api_sessions`, extends `user_devices`).
+* Tests: `tests/Feature/Api` (21 tests). `tests/TestCase.php` now refuses `RefreshDatabase` unless the database name contains
+  `test` – a stale `bootstrap/cache/config.php` had pointed the suite at the dev database (cache cleared; dev DB restored
+  from the 2026-11-12 dump).
+
