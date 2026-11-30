@@ -165,9 +165,9 @@ class OnboardingController extends ApiController
         $c = $this->customer();
         $this->assertEditable($c);
         $request->validate([
-            'cnic_front' => ($this->hasDoc($c, 'CNIC_FRONT') ? 'nullable' : 'required').'|image|mimes:jpg,jpeg,png,webp|max:5120',
-            'cnic_back' => ($this->hasDoc($c, 'CNIC_BACK') ? 'nullable' : 'required').'|image|mimes:jpg,jpeg,png,webp|max:5120',
-            'selfie' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'cnic_front' => ($this->hasDoc($c, 'CNIC_FRONT') ? 'nullable' : 'required').'|image|mimes:jpg,jpeg,png,webp|max:10240',
+            'cnic_back' => ($this->hasDoc($c, 'CNIC_BACK') ? 'nullable' : 'required').'|image|mimes:jpg,jpeg,png,webp|max:10240',
+            'selfie' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:10240',
         ]);
         foreach (['cnic_front' => 'CNIC_FRONT', 'cnic_back' => 'CNIC_BACK', 'selfie' => 'SELFIE'] as $field => $code) {
             if ($file = $request->file($field)) {
