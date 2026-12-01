@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased — UI redesign (in progress, tracked in `docs/ui-redesign-inventory.md`)
+* Demo banner ("DEMO ENVIRONMENT – … SIMULATED") is now hidden by default; set `AMCL_SHOW_DEMO_BANNER=true` to show it again. `AMCL_DEMO_MODE` and the scenario selectors are unchanged.
 * Fixed 500 "The MAC is invalid" on `/account/mfa` after an `APP_KEY` change: `Mfa::secret()` now treats an undecryptable secret as missing (logged; unconfirmed enrolment restarts, enrolled users fail closed until an admin MFA reset). Encrypted demo data must be re-seeded/re-keyed after changing `APP_KEY`.
 * Customer portal rebuilt to the full-width references (11 screens), incl. transaction CSV export and notification filters.
 * Second pass on the reference screens; KPI icons app-wide, segmented tabs, branded sign-in screens, product art in the customer catalogue; fixed double-escaped `&#039;`/`&amp;` in form hints (317 component attributes).

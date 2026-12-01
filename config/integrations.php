@@ -11,6 +11,9 @@ $payment = ['base_url', 'merchant_id', 'client_id', 'client_secret', 'api_key', 
 return [
     'demo_mode' => env('AMCL_DEMO_MODE', false),
 
+    // Top-of-page "DEMO ENVIRONMENT" banner. Independent of demo_mode so scenario selectors keep working.
+    'show_demo_banner' => env('AMCL_SHOW_DEMO_BANNER', false),
+
     'providers' => [
         'nadra_verisys' => ['name' => 'NADRA Verisys', 'category' => 'identity', 'fields' => ['base_url', 'client_id', 'client_secret', 'api_key'], 'description' => 'CNIC verification against NADRA records.'],
         'cnic_ocr' => ['name' => 'CNIC OCR', 'category' => 'identity', 'fields' => ['base_url', 'api_key'], 'description' => 'Extracts identity fields from CNIC images.'],
