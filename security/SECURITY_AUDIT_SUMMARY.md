@@ -1,4 +1,4 @@
-# AMCL Security & Development Audit — Executive Summary
+# Trust Core Security & Development Audit — Executive Summary
 
 **Scope:** existing Laravel 12 / Livewire 3 platform (customer portal, ops/LMS/FMS/wallet, vendor portal, platform admin, mobile API) against `AMCL_Laravel_Livewire_Security_Audit_Rules_for_Claude_Code.md` and the Al-Mawakhat SOW v1.0.
 **Baseline:** `master` @ `f692e96`; PHP 8.5.4, Laravel 12.70.1, Livewire 3.8.11, MySQL, Redis.

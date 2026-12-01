@@ -2,7 +2,7 @@
 <html lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale() === 'ur' ? 'rtl' : 'ltr' }}">
 <head>
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('code') · @yield('title') · {{ ($currentTenant ?? null)?->name ?? 'AMCL Platform' }}</title>
+    <title>@yield('code') · @yield('title') · {{ ($currentTenant ?? null)?->name ?? 'Trust Core' }}</title>
     @vite(['resources/css/app.css'])
 </head>
 <body class="ornament min-h-screen">

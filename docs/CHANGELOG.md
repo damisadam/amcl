@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased — UI redesign (in progress, tracked in `docs/ui-redesign-inventory.md`)
+* Product renamed **AMCL → Trust Core** (display names: `APP_NAME`, platform name default, MFA issuer default, page titles, login screens, platform layout, document footer, logo fallback, `CLAUDE.md`/docs headings). Technical identifiers (`amcl` DB names, `AMCL_*` env vars, `amcl:*` commands, demo tenant `amcl`) unchanged on purpose; see `CLAUDE.md` → Naming.
 * Demo banner ("DEMO ENVIRONMENT – … SIMULATED") is now hidden by default; set `AMCL_SHOW_DEMO_BANNER=true` to show it again. `AMCL_DEMO_MODE` and the scenario selectors are unchanged.
 * Fixed 500 "The MAC is invalid" on `/account/mfa` after an `APP_KEY` change: `Mfa::secret()` now treats an undecryptable secret as missing (logged; unconfirmed enrolment restarts, enrolled users fail closed until an admin MFA reset). Encrypted demo data must be re-seeded/re-keyed after changing `APP_KEY`.
 * Customer portal rebuilt to the full-width references (11 screens), incl. transaction CSV export and notification filters.

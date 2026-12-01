@@ -5,7 +5,7 @@ Audit-only so far: **no application code has been changed.** Source reports: `SE
 ## Owner answers received
 - **AD-01:** the hosted build is a **demo for now**; it moves to a production server once all APIs are integrated.
 - **AD-12:** `amcl.sql` was reported removed and the GitHub repo is **private** (authorised people only).
-  - **Check on 2026-12-01:** in this working copy `amcl.sql` was still on disk and tracked, and it remains in git history (commits `fc8a015`, `b2356f5`). Not yet confirmed removed here. History purge (force-push) not yet approved.
+  - **Update 2026-12-01:** commit `cb4018a` removed `amcl.sql` from the tree. It remains in git history (commits `fc8a015`, `b2356f5`) until history is purged (force-push not yet approved). `*.sql` is not yet in `.gitignore`.
 
 ## Already done / sound (no work needed)
 Wallet single-writer + row locks, no negative balances; double-entry + closed-period enforcement; maker≠releaser on disbursement/vendor payments; server-resolved recipients; fail-closed tenant scope, per-tenant uniques, tenant-carrying jobs, support-access dual control; mobile API token design, ownership 404s, idempotency keys; CSP/security headers, bcrypt-12, session regeneration on login, TOTP MFA with replay guard; no SQL-injection sinks, safe Blade output; private authorised audited document downloads; immutable audit model; all permission keys defined; test-DB guard. Done in this session: web demo banner hidden by default (`AMCL_SHOW_DEMO_BANNER`).
@@ -17,7 +17,7 @@ Wallet single-writer + row locks, no negative balances; double-entry + closed-pe
 - [ ] 4. Horizon: env-independent gate on its own permission — F-12
 - [ ] 5. Upgrade `laravel/framework` + `symfony/*` within current constraints; `composer audit` clean — F-30
 - [ ] 6. Mass-assignment allow-lists + `#[Locked]` at F-04/F-05/F-14 sinks (tenant brand, vendor contact/IBAN, customer profile, vendor request, audit `detailId`, `revealed`, disbursement/KYC/approval ids, `perPage` clamp)
-- [ ] 7. `amcl.sql`: confirm untracked here, add `*.sql`/`*.dump` to `.gitignore`; decide on history purge — F-11
+- [ ] 7. `amcl.sql`: untracked in `cb4018a`; still to do: add `*.sql`/`*.dump` to `.gitignore`; decide on history purge — F-11
 
 ## Update / fix next
 - [ ] Livewire persistent middleware (status, feature, money throttle); session/token invalidation on password change, reset, suspension; MFA open redirect — F-16, F-28

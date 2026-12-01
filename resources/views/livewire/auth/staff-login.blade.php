@@ -1,5 +1,5 @@
 <x-auth-split :heading="__('Operations, finance, field and vendor portals')" :tagline="__('One sign-in for branch, credit, finance and vendor teams. Every approval and posting is audited.')" :badge="__('Staff & vendors only')">
-    <x-slot:brand><a href="{{ route('home') }}" class="flex items-center gap-3"><span class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/20"><svg viewBox="0 0 40 40" class="h-7 w-7" aria-hidden="true"><path d="M20 6 8 33h6l6-14 6 14h6z" fill="#fff"/><path d="M14 31c4-6 9-8 14-8-3 5-8 8-14 8z" fill="#4ade80"/></svg></span><span class="text-lg font-bold">AMCL</span></a></x-slot:brand>
+    <x-slot:brand><a href="{{ route('home') }}" class="flex items-center gap-3"><span class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/20"><svg viewBox="0 0 40 40" class="h-7 w-7" aria-hidden="true"><path d="M20 6 8 33h6l6-14 6 14h6z" fill="#fff"/><path d="M14 31c4-6 9-8 14-8-3 5-8 8-14 8z" fill="#4ade80"/></svg></span><span class="text-lg font-bold">Trust Core</span></a></x-slot:brand>
     <div>
         <div class="mb-6 text-center lg:text-start">
             <a href="{{ route('home') }}" class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-700 text-lg font-bold text-white lg:hidden">A</a>

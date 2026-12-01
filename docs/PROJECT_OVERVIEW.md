@@ -1,6 +1,6 @@
 # Project overview
 
-**AMCL multi-tenant fintech platform** — a web-first implementation of the Al-Mawakhat Solutions scope (AMCL V1.5
+**Trust Core multi-tenant fintech platform (formerly AMCL)** — a web-first implementation of the Al-Mawakhat Solutions scope (AMCL V1.5
 combined documentation and the development agreement V1.5): a Shariah-compliant digital financing platform on Raast,
 serving multiple lending institutions (tenants) from one deployment.
 

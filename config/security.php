@@ -8,7 +8,7 @@ return [
     */
     'mfa' => [
         'enforce' => env('AMCL_MFA_ENFORCE', true),
-        'issuer' => env('AMCL_MFA_ISSUER', 'AMCL Platform'),
+        'issuer' => env('AMCL_MFA_ISSUER', 'Trust Core'),
         'step_up_minutes' => 10,
         // Staff holding any of these permissions (or the tenant_admin role) must use MFA when the
         // tenant setting security.staff_mfa_required is on (default on).

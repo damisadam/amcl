@@ -1,10 +1,16 @@
-# AMCL Multi-Tenant Fintech Platform — project instructions
+# Trust Core Multi-Tenant Fintech Platform (formerly AMCL) — project instructions
 
-Web-first (no native apps) modular monolith implementing the AMCL V1.5 scope: **LMS, DFS (customer
+Web-first (no native apps) modular monolith implementing the V1.5 scope (source document still titled "AMCL V1.5"): **LMS, DFS (customer
 portal), Digital Wallet, FMS, Multi-tenant platform administration**, plus a Vendor portal.
 All external integrations are **deterministic simulators** (demo mode). Source requirements:
 `AMCL V1.5 MultiTenant Combine Doc.docx` and the Pamex Soft / Al-Mawakhat agreement (scope §4–§9).
 Longer explanations live in `docs/` — read the relevant doc before changing a module.
+
+## Naming
+The product is **Trust Core** (renamed from AMCL on 2026-12-01). Only user-visible names and docs were renamed. These technical
+identifiers intentionally still say `amcl` so existing installs, databases and scripts keep working: DB names `amcl` / `amcl_test*`,
+env vars `AMCL_*`, artisan commands `amcl:*`, the demo tenant `AMCL` (code `amcl`, `*@amcl.demo`), the source document title, the
+repo/folder names and the `amcl-mobile` app. Rename them only as a planned migration (env fallbacks, DB rename, tenant-code data change).
 
 ## Stack
 Laravel 12 · PHP 8.2 · Livewire 3 (+ Alpine bundled) · Tailwind v4 · MySQL 8 · Redis · Horizon · Reverb.

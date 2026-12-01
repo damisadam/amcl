@@ -9,7 +9,7 @@
     <aside class="bg-shell fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col text-white transition lg:sticky lg:top-0 lg:h-screen lg:translate-x-0" :class="nav ? 'translate-x-0' : ''">
         <div class="flex h-16 shrink-0 items-center gap-3 border-b border-white/10 px-5">
             <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-600 text-lg font-bold">P</span>
-            <div><p class="text-[15px] font-bold leading-tight">AMCL Platform</p><p class="text-xs text-white/65">Super Admin</p></div>
+            <div><p class="text-[15px] font-bold leading-tight">Trust Core</p><p class="text-xs text-white/65">Super Admin</p></div>
         </div>
         <nav class="relative z-10 flex-1 overflow-y-auto px-3 pb-6 pt-2">
             @php($items = \App\Support\Navigation::platform($user))

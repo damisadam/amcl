@@ -13,7 +13,7 @@ class PlatformSettings
     public static function defaults(): array
     {
         return [
-            'platform_name' => 'AMCL Digital Financing Platform',
+            'platform_name' => 'Trust Core Digital Financing Platform',
             'default_features' => TenantProvisioner::DEFAULT_FEATURES,
             'demo_banner_text' => 'DEMO ENVIRONMENT – all banks, NADRA, Tasdeeq, Raast, wallets and e-signatures are SIMULATED. No real money moves.',
             'maintenance_notice' => '',

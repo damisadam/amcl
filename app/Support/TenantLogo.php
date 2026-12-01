@@ -39,7 +39,7 @@ final class TenantLogo
         if ($tenant && $tenant->logo_path && (str_starts_with($tenant->logo_path, 'data:image/') || str_starts_with($tenant->logo_path, 'https://'))) {
             return $tenant->logo_path;
         }
-        $name = $tenant?->name ?? 'AMCL';
+        $name = $tenant?->name ?? 'Trust Core';
         $words = array_values(array_filter(preg_split('/\s+/', preg_replace('/\b(Demo|Ltd|Pvt)\b/i', '', $name))));
         $initials = count($words) > 1 ? mb_substr($words[0], 0, 1).mb_substr($words[1], 0, 1) : mb_substr($name, 0, 2);
 
